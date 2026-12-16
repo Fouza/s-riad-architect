@@ -210,7 +210,7 @@ body.is-ready .arch--hero img { transform: scale(1); }
 }
 .float-card p { margin: 4px 0 0; font-size: 13px; line-height: 1.35; color: var(--muted); }
 .stars { color: var(--text); letter-spacing: 3px; font-size: 13px; }
-.float-badge { position: absolute; right: -26px; top: 36px; width: 120px; height: 120px; display: grid; place-items: center; }
+.float-badge { position: absolute; right: -26px; top: 36px; width: 120px; height: 120px; display: grid; place-items: center; border-radius: 50%; overflow: hidden; }
 .float-badge svg { position: absolute; inset: 0; animation: spin 22s linear infinite; }
 .float-badge text { fill: var(--text); font-size: 10.5px; letter-spacing: 3.4px; font-family: var(--sans); font-weight: 500; }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -417,22 +417,37 @@ body.is-ready .arch--hero img { transform: scale(1); }
   .cta__frame { height: 360px; }
 }
 /* ---------- touch devices & in-app browsers (Messenger, Instagram, Samsung…) ----------
-   Scroll runs on a separate thread there, so JS-driven scroll effects lag and jitter.
-   Keep motion to cheap, self-contained animations. */
+   Scroll runs on its own thread there, so anything JS moves on scroll lags and jitters.
+   Keep the full motion language, but let the browser drive it: CSS transitions,
+   native sticky, and scroll-driven CSS animations (compositor, no JS). */
 @media (hover: none), (pointer: coarse) {
-  .glow, .grain { display: none; }
+  .glow { display: none; }
+  .grain { animation: none; }
   .nav.is-scrolled { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(10,12,13,.94); }
-  [data-reveal] { filter: none; transform: translateY(18px); }
-  [data-reveal="scale"] { transform: translateY(18px); }
-  [data-split] .w > span { filter: none; }
-  .proj { position: relative; top: auto; box-shadow: none; }
+  [data-reveal] { filter: blur(6px); }
+  [data-split] .w > span { filter: blur(6px); }
+  .proj { box-shadow: 0 -18px 40px rgba(0,0,0,.35); }
   .float-card { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(20,23,24,.92); }
   .svc__peek { display: none; }
-  .footer__giant img { transform: none; }
-  [data-parallax] { translate: none !important; }
+  .footer__giant img { transition: none; }
+
+  @supports (animation-timeline: view()) {
+    /* image drifts inside its arch as it passes through the screen */
+    [data-parallax] { animation: m-parallax linear both; animation-timeline: view(); }
+    /* each project card rises and settles onto the stack */
+    .proj:not(.is-entering):not(.is-leaving) {
+      animation: m-stack linear both; animation-timeline: view(); animation-range: entry 0% entry 100%;
+    }
+    /* footer signature rises into place */
+    .footer__giant img { animation: m-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
+  }
 }
+@keyframes m-parallax { from { translate: 0 -6%; } to { translate: 0 6%; } }
+@keyframes m-stack { from { transform: translateY(60px) scale(.92); opacity: .4; } to { transform: none; opacity: 1; } }
+@keyframes m-rise { from { transform: translateY(40%); } to { transform: translateY(0); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   [data-reveal], [data-split] .w > span { opacity: 1; filter: none; transform: none; }
+  [data-parallax], .proj, .footer__giant img { animation: none !important; }
 }
