@@ -27,7 +27,10 @@ body {
   margin: 0; background: var(--bg); color: var(--text);
   font-family: var(--sans); font-size: 16px; line-height: 1.6; letter-spacing: -.005em;
   -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
 }
+@supports (overflow: clip) { body { overflow-x: clip; } }
+html { overscroll-behavior-x: none; }
 body.is-loading { overflow: hidden; }
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
@@ -41,17 +44,17 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 /* ---------- ambient layers ---------- */
 .glow {
   position: fixed; left: 0; top: 0; width: 760px; height: 760px; margin: -380px 0 0 -380px;
-  pointer-events: none; z-index: 0; border-radius: 50%;
+  pointer-events: none; z-index: 0; border-radius: 50%; contain: strict;
   background: radial-gradient(closest-side, rgba(235, 36, 39, .07), rgba(235, 36, 39, .025) 45%, transparent 70%);
   filter: blur(10px); will-change: transform; opacity: 0; transition: opacity 1.2s;
 }
 body.is-ready .glow { opacity: 1; }
 .grain {
-  position: fixed; inset: -50%; pointer-events: none; z-index: 100; opacity: .05;
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; opacity: .05;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   animation: grain 8s steps(10) infinite;
 }
-@keyframes grain { 0%,100%{transform:translate(0,0)} 20%{transform:translate(-5%,4%)} 40%{transform:translate(4%,-6%)} 60%{transform:translate(-3%,7%)} 80%{transform:translate(6%,2%)} }
+@keyframes grain { 0%,100%{background-position:0 0} 20%{background-position:-40px 30px} 40%{background-position:30px -50px} 60%{background-position:-20px 60px} 80%{background-position:50px 15px} }
 main, footer { position: relative; z-index: 1; }
 
 /* ---------- loader ---------- */
@@ -188,7 +191,7 @@ main, footer { position: relative; z-index: 1; }
 section { padding: 120px 0; position: relative; }
 
 /* ---------- HERO ---------- */
-.hero { min-height: 100svh; display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; padding-top: 130px; padding-bottom: 60px; }
+.hero { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; padding-top: 130px; padding-bottom: 60px; }
 .hero__ctas { display: flex; gap: 10px; flex-wrap: wrap; }
 .hero__meta { display: flex; gap: 40px; margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); max-width: 420px; }
 .hero__meta strong { display: block; font-size: 30px; font-weight: 500; letter-spacing: -.03em; }
@@ -413,6 +416,22 @@ body.is-ready .arch--hero img { transform: scale(1); }
   .footer__cols { gap: 40px; }
   .cta__frame { height: 360px; }
 }
+/* ---------- touch devices & in-app browsers (Messenger, Instagram, Samsung…) ----------
+   Scroll runs on a separate thread there, so JS-driven scroll effects lag and jitter.
+   Keep motion to cheap, self-contained animations. */
+@media (hover: none), (pointer: coarse) {
+  .glow, .grain { display: none; }
+  .nav.is-scrolled { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(10,12,13,.94); }
+  [data-reveal] { filter: none; transform: translateY(18px); }
+  [data-reveal="scale"] { transform: translateY(18px); }
+  [data-split] .w > span { filter: none; }
+  .proj { position: relative; top: auto; box-shadow: none; }
+  .float-card { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(20,23,24,.92); }
+  .svc__peek { display: none; }
+  .footer__giant img { transform: none; }
+  [data-parallax] { translate: none !important; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   [data-reveal], [data-split] .w > span { opacity: 1; filter: none; transform: none; }

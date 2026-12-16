@@ -9,7 +9,13 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mq = q => !!(window.matchMedia && matchMedia(q).matches);
+  const reduce = mq('(prefers-reduced-motion: reduce)');
+  // Touch devices & in-app browsers: scroll runs off the main thread, so
+  // JS-driven scroll effects (parallax, scaling, glow) lag and jitter → skip them.
+  const lite = mq('(hover: none)') || mq('(pointer: coarse)');
+  const canAnimate = typeof Element !== 'undefined' && 'animate' in Element.prototype;
+  if (lite) document.documentElement.classList.add('is-lite');
   const power3Out = t => 1 - Math.pow(1 - t, 3);
 
   /* ---------- split headings into words ---------- */
@@ -43,7 +49,7 @@
   }
 
   /* ---------- reveal on view ---------- */
-  const io = new IntersectionObserver(entries => {
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (!e.isIntersecting) return;
       e.target.classList.add('is-in');
@@ -51,7 +57,10 @@
       $$('[data-count]', e.target).forEach(countUp);
       if (e.target.matches('[data-count]')) countUp(e.target);
     });
-  }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+  }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' }) : {
+    observe(el) { el.classList.add('is-in'); $$('[data-count]', el).forEach(countUp); if (el.matches('[data-count]')) countUp(el); },
+    unobserve() {}
+  };
 
   function countUp(el) {
     if (el.dataset.done) return; el.dataset.done = 1;
@@ -101,6 +110,7 @@
       this.anims = {};
       this.active = this.items.find(i => i.classList.contains('is-active')) || null;
       this.raf = null;
+      this.loop = this.loop.bind(this);
       this.paint();
     }
     edgesOf(target) {
@@ -127,7 +137,7 @@
       add('t', 0.4, 0); add('b', 0.4, 0);
       if (!this.raf) this.raf = requestAnimationFrame(this.loop);
     }
-    loop = now => {
+    loop(now) {
       let live = false;
       for (const k in this.anims) {
         const a = this.anims[k];
@@ -137,7 +147,7 @@
       }
       this.paint();
       this.raf = live ? requestAnimationFrame(this.loop) : null;
-    };
+    }
     setActive(el) {
       if (el === this.active) return;
       this.items.forEach(i => { i.classList.toggle('is-active', i === el); if (i.hasAttribute('role')) i.setAttribute('aria-selected', i === el); });
@@ -199,7 +209,7 @@
     const s = $('summary', d), body = $('.qa__a', d);
     s.addEventListener('click', e => {
       e.preventDefault();
-      if (reduce) { d.open = !d.open; return; }
+      if (reduce || !canAnimate) { d.open = !d.open; return; }
       if (d.open) {
         const a = body.animate([{ height: body.offsetHeight + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 420, easing: 'cubic-bezier(.65,0,.35,1)' });
         a.onfinish = () => (d.open = false);
@@ -226,12 +236,12 @@
   form.addEventListener('submit', e => {
     e.preventDefault();
     if (!form.name.value.trim() || !/^\S+@\S+\.\S+$/.test(form.email.value)) {
-      [form.name, form.email].forEach(i => { if (!i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value))) i.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 300 }); i.focus(); });
+      [form.name, form.email].forEach(i => { if ((!i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value))) && canAnimate) i.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 300 }); i.focus(); });
       return;
     }
     // TODO: connect to a backend / form service (e.g. Formspree) to actually send.
     const ok = $('.form__ok', form); ok.hidden = false;
-    ok.animate([{ opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 600, easing: 'ease-out' });
+    if (canAnimate) ok.animate([{ opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 600, easing: 'ease-out' });
     form.reset();
   });
 
@@ -250,17 +260,24 @@
   const glow = $('.glow');
   const giant = $('.footer__giant img');
   let mx = innerWidth / 2, my = innerHeight / 2, gx = mx, gy = my;
-  let lastY = scrollY, drift = 0, lastT = performance.now();
+  let lastY = scrollY, drift = 0, lastT = performance.now(), prevY = scrollY, dirAcc = 0, navHidden = false, scrolled = null;
   addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
 
   function frame(now) {
     const dt = Math.min(64, now - lastT); lastT = now;
     const y = scrollY, vh = innerHeight;
 
-    // nav state
-    nav.classList.toggle('is-scrolled', y > 30);
-    if (!menu.classList.contains('is-open')) nav.classList.toggle('is-hidden', y > lastY + 2 && y > 500 ? true : (y < lastY - 2 ? false : nav.classList.contains('is-hidden')));
-    lastY = y;
+    // nav state — only write to the DOM when something actually changes.
+    // Direction is accumulated so tiny jitters (mobile toolbar resizing) don't flip it.
+    const isScrolled = y > 30;
+    if (isScrolled !== scrolled) { scrolled = isScrolled; nav.classList.toggle('is-scrolled', isScrolled); }
+    const dy = y - lastY; lastY = y;
+    dirAcc = (dy > 0) === (dirAcc > 0) ? dirAcc + dy : dy;
+    let hide = navHidden;
+    if (menu.classList.contains('is-open') || y < 400) hide = false;
+    else if (dirAcc > 40) hide = true;
+    else if (dirAcc < -40) hide = false;
+    if (hide !== navHidden) { navHidden = hide; nav.classList.toggle('is-hidden', hide); }
 
     // scroll-spy → pill
     if (navPill) {
@@ -278,7 +295,14 @@
       scrubWords.forEach((w, i) => w.classList.toggle('on', i < n));
     }
 
-    if (!reduce) {
+    if (!reduce && lite) {
+      // touch / in-app browsers: gallery moves on time only, nothing tied to scroll
+      if (track) {
+        drift += dt * 0.03;
+        const half = track.scrollWidth / 2;
+        if (half) track.style.transform = `translate3d(${-(drift % half)}px,0,0)`;
+      }
+    } else if (!reduce) {
       // parallax
       parallax.forEach(img => {
         const r = img.parentElement.getBoundingClientRect();
@@ -289,11 +313,11 @@
 
       // gallery drift: constant motion + scroll velocity
       if (track) {
-        drift += dt * 0.03 + Math.abs(y - (frame.py ?? y)) * 0.35;
+        drift += dt * 0.03 + Math.min(40, Math.abs(y - prevY)) * 0.35;
         const half = track.scrollWidth / 2;
         track.style.transform = `translate3d(${-(drift % half)}px,0,0)`;
       }
-      frame.py = y;
+      prevY = y;
 
       // stacked project cards scale back as the next one arrives
       projs.forEach((p, i) => {
