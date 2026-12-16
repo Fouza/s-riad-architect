@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="assets/img/logo.png" alt="S.Riad Architect" width="320" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/img/logo.png" />
+  <img src="docs/logo-dark.png" alt="S.Riad Architect" width="320" />
+</picture>
 
 # S.Riad Architect — Landing Page
 
