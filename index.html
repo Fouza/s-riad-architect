@@ -1,25 +1,63 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>S.Riad Architect — Architecture & Interior Design, Algeria</title>
-  <meta name="description" content="S.Riad Architect is an architecture and interior design bureau in Algeria, crafting refined residential, interior and commercial spaces." />
+  <title>S.Riad Architect — Cabinet d’architecture et de design d’intérieur, Alger</title>
+  <meta name="description" content="S.Riad Architect, cabinet d’architecture et de design d’intérieur à Kouba, Alger. Dossiers administratifs, études, design d’intérieur et réalisation clé en main." />
   <meta name="theme-color" content="#0a0c0d" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="S.Riad Architect — Architecture et design d’intérieur" />
+  <meta property="og:description" content="Avant d’être un lieu, c’était une idée. Cabinet d’architecture et de design d’intérieur à Alger." />
+  <meta property="og:image" content="https://s-riad-architect.netlify.app/assets/img/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="assets/img/mark.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <script>
+    /* language is decided before first paint so direction never flips on screen */
+    (function () {
+      var l = null;
+      try { l = new URLSearchParams(location.search).get('lang') || localStorage.getItem('sr-lang'); } catch (e) {}
+      if (['fr', 'en', 'ar'].indexOf(l) < 0) l = 'fr';
+      var h = document.documentElement; h.className += ' js'; h.lang = l; h.dir = l === 'ar' ? 'rtl' : 'ltr';
+      window.SR_LANG = l;
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="is-loading">
 
+  <!-- shared icons -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 0 1 0 16.4c-1.5 0-3-.4-4.200-1.1l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 0 1 12 3.800zM8.500 7.300c-.2 0-.5.1-.7.400-.300.300-1 1-1 2.400s1 2.800 1.200 3c.1.200 2 3.200 5 4.400 2.500 1 3 .800 3.500.700.600-.1 1.700-.700 2-1.400.200-.700.200-1.200.100-1.400l-.5-.300-1.800-.900c-.300-.1-.5-.1-.700.200l-.800 1c-.100.200-.300.200-.600.100-.300-.200-1.200-.500-2.300-1.400-.800-.800-1.400-1.700-1.600-2-.100-.300 0-.400.200-.600l.400-.500.300-.500v-.500l-.800-2c-.2-.500-.400-.400-.600-.400h-.300z"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.900v3a2 2 0 0 1-2.200 2 19.800 19.800 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1.900.4 1.800.7 2.700a2 2 0 0 1-.5 2.100L8 9.800a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.300 1.800.6 2.700.7a2 2 0 0 1 1.700 2z"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.200-7-11a7 7 0 0 1 14 0c0 4.800-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/></symbol>
+      <symbol id="i-area" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9h3M4 14h3M9 20v-3M14 20v-3"/></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12 2l8 8-8 8-8-8z"/></symbol>
+      <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r=".6" fill="currentColor"/></symbol>
+      <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8.500V7c0-.800.500-1.200 1.300-1.200H17V2.500h-2.600C11.700 2.500 10.500 4.200 10.500 6.600v1.900H8V12h2.500v9.500H14V12h2.600l.4-3.500z"/></symbol>
+      <symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.500 10.500V17M7.500 7.200v.1M11.500 17v-6.500M11.500 13.500c0-1.800 1.200-3 2.700-3s2.300 1 2.300 2.900V17"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="m-1" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+      <symbol id="m-2" viewBox="0 0 24 24"><path d="M3 17l14-14 4 4L7 21H3z"/><path d="M13 7l1.500 1.500M10 10l1.500 1.500M7 13l1.500 1.500"/></symbol>
+      <symbol id="m-3" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1.500"/><path d="M3 10h8v11M11 14h10M15 3v6"/></symbol>
+      <symbol id="m-4" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></symbol>
+      <symbol id="m-5" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.500" cy="9.500" r="1.500"/><path d="M3 17l5-4 4 3 3-2 6 5"/></symbol>
+      <symbol id="m-6" viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6z"/><path d="M15 2v4h4M9 12h7M9 16h7M9 8h3"/></symbol>
+      <symbol id="m-7" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8v3H8zM8.500 13h.01M12 13h.01M15.500 13h.01M8.500 17h.01M12 17h.01M15.500 17h.01"/></symbol>
+      <symbol id="m-8" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.500"/><path d="M11.500 11.500L21 2M17 6l3 3M14.500 8.500l2 2"/></symbol>
+    </defs>
+  </svg>
+
   <!-- ============ PRELOADER ============ -->
   <div class="loader" aria-hidden="true">
     <div class="loader__inner">
-      <img class="loader__logo" src="assets/img/logo.png" alt="" />
+      <img class="loader__logo" src="assets/img/logo.png" alt="" width="1200" height="368" />
       <div class="loader__bar"><span></span></div>
-      <p class="loader__meta"><span>Architecture</span><span>Interior</span><span>Algeria</span></p>
+      <p class="loader__meta"><span data-i18n="ld.1">Architecture</span><span data-i18n="ld.2">Design d’intérieur</span><span data-i18n="ld.3">Algérie</span></p>
     </div>
   </div>
 
@@ -28,28 +66,40 @@
 
   <!-- ============ NAV ============ -->
   <header class="nav">
-    <a href="#top" class="nav__brand" aria-label="S.Riad Architect — home">
-      <img src="assets/img/logo.png" alt="S.Riad Architect" />
+    <a href="#top" class="nav__brand" aria-label="S.Riad Architect">
+      <img src="assets/img/logo.png" alt="S.Riad Architect" width="1200" height="368" />
     </a>
-    <nav class="nav__links pill-group" data-pill-group aria-label="Main">
+    <nav class="nav__links pill-group" data-pill-group aria-label="Navigation">
       <span class="pill" aria-hidden="true"></span>
-      <a href="#about" data-section="about">About</a>
-      <a href="#services" data-section="services">Services</a>
-      <a href="#projects" data-section="projects">Projects</a>
-      <a href="#process" data-section="process">Process</a>
-      <a href="#testimonials" data-section="testimonials">Clients</a>
+      <a href="#about" data-section="about" data-i18n="nav.about">À propos</a>
+      <a href="#services" data-section="services" data-i18n="nav.services">Services</a>
+      <a href="#projects" data-section="projects" data-i18n="nav.projects">Projets</a>
+      <a href="#process" data-section="process" data-i18n="nav.process">Méthode</a>
+      <a href="#testimonials" data-section="testimonials" data-i18n="nav.reviews">Avis</a>
     </nav>
-    <a href="#contact" class="btn btn--light nav__cta"><span>Contact us</span></a>
-    <button class="nav__burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    <div class="nav__end">
+      <div class="lang" role="group" aria-label="Langue / Language / اللغة">
+        <button type="button" data-lang="fr" lang="fr">FR</button>
+        <button type="button" data-lang="en" lang="en">EN</button>
+        <button type="button" data-lang="ar" lang="ar">ع</button>
+      </div>
+      <a href="#contact" class="btn btn--light nav__cta"><span data-i18n="nav.contact">Contactez-nous</span></a>
+      <button class="nav__burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    </div>
   </header>
 
-  <div class="mobile-menu" aria-hidden="true">
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
-    <a href="#projects">Projects</a>
-    <a href="#process">Process</a>
-    <a href="#testimonials">Clients</a>
-    <a href="#contact">Contact</a>
+  <div class="mobile-menu" id="menu" aria-hidden="true">
+    <a href="#about" data-i18n="nav.about">À propos</a>
+    <a href="#services" data-i18n="nav.services">Services</a>
+    <a href="#projects" data-i18n="nav.projects">Projets</a>
+    <a href="#process" data-i18n="nav.process">Méthode</a>
+    <a href="#testimonials" data-i18n="nav.reviews">Avis</a>
+    <a href="#contact" data-i18n="nav.contact2">Contact</a>
+    <div class="lang lang--menu" role="group" aria-label="Langue / Language / اللغة">
+      <button type="button" data-lang="fr" lang="fr">Français</button>
+      <button type="button" data-lang="en" lang="en">English</button>
+      <button type="button" data-lang="ar" lang="ar">العربية</button>
+    </div>
   </div>
 
   <main id="top">
@@ -57,114 +107,171 @@
     <!-- ============ HERO ============ -->
     <section class="hero container">
       <div class="hero__copy">
-        <span class="chip" data-reveal><i class="dot"></i> Architecture &amp; Interior Bureau · Algeria</span>
-        <h1 class="display" data-split>Crafting spaces that <em>speak</em> your style and needs</h1>
-        <p class="lead" data-reveal style="--d:.35s">From a family villa in Algiers to a boutique interior in Oran, we design timeless, functional architecture shaped around the way you live.</p>
+        <span class="chip" data-reveal><i class="dot"></i> <span data-i18n="hero.chip">Cabinet d’architecture et de design d’intérieur – Algérie</span></span>
+        <h1 class="display" data-split data-i18n="hero.h1">«&nbsp;Avant d’être un lieu, c’était une <em>idée</em>.&nbsp;»</h1>
+        <p class="lead" data-reveal style="--d:.35s" data-i18n="hero.lead">Une maison à habiter, une adresse à faire découvrir, un espace où entreprendre. Nous vous accompagnons de la première intention jusqu’à la réalisation de votre projet.</p>
         <div class="hero__ctas" data-reveal style="--d:.5s">
-          <a href="#contact" class="btn btn--light"><span>Start a project</span></a>
-          <a href="#projects" class="btn btn--ghost"><span>View projects</span></a>
+          <a href="#contact" class="btn btn--light"><span data-i18n="hero.cta1">Parlons de votre projet</span></a>
+          <a href="#projects" class="btn btn--ghost"><span data-i18n="hero.cta2">Découvrir nos projets</span></a>
         </div>
         <div class="hero__meta" data-reveal style="--d:.65s">
-          <div><strong data-count="10" data-suffix="+">0</strong><span>Years of practice</span></div>
-          <div><strong data-count="120" data-suffix="+">0</strong><span>Spaces delivered</span></div>
+          <div><strong data-count="10" data-suffix="+">10+</strong><span data-i18n="st.years">Ans d’expérience</span></div>
+          <div><strong data-count="120" data-suffix="+">120+</strong><span data-i18n="st.projects">Projets réalisés</span></div>
         </div>
       </div>
 
-      <div class="hero__visual" data-reveal="scale">
-        <div class="arch arch--hero">
-          <img src="assets/img/project-3.jpg" alt="Open-plan living and kitchen designed by S.Riad Architect" data-parallax="0.08" />
+      <figure class="hero__visual" data-reveal="scale">
+        <div class="frame frame--hero">
+          <img src="assets/projects/penthouse/03.jpg" alt="Séjour d’un penthouse conçu par S.Riad Architect" data-i18n-alt="hero.alt" width="1536" height="1024" data-parallax="0.08" fetchpriority="high" />
         </div>
-        <div class="float-card" data-reveal style="--d:.9s">
-          <div class="stars">★★★★★</div>
-          <p>Rated 5 stars by <br />our clients</p>
-        </div>
-        <div class="float-badge" aria-hidden="true">
-          <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
-            <text><textPath href="#circ">S.RIAD ARCHITECT · DESIGN · BUILD · </textPath></text></svg>
-          <i class="dot dot--lg"></i>
-        </div>
-      </div>
+        <figcaption class="cap" data-reveal style="--d:.9s"><i class="dot"></i> <span data-i18n="hero.cap">Penthouse · Chéraga</span></figcaption>
+      </figure>
     </section>
 
-    <!-- arch gallery marquee -->
-    <section class="gallery" aria-label="Selected interiors">
+    <!-- gallery marquee — one landscape shape, one radius -->
+    <section class="gallery" aria-label="Sélection de rendus" data-i18n-aria="gal.aria">
       <div class="gallery__track" data-drift>
-        <figure class="g g--arch"><img src="assets/img/project-1.jpg" alt="" loading="lazy" /></figure>
-        <figure class="g g--rect"><img src="assets/img/project-2.jpg" alt="" loading="lazy" /></figure>
-        <figure class="g g--round"><img src="assets/img/project-4.jpg" alt="" loading="lazy" /></figure>
-        <figure class="g g--rect g--tall"><img src="assets/img/project-6.jpg" alt="" loading="lazy" /></figure>
-        <figure class="g g--arch"><img src="assets/img/project-5.jpg" alt="" loading="lazy" /></figure>
-        <figure class="g g--rect"><img src="assets/img/project-3.jpg" alt="" loading="lazy" /></figure>
-        <figure class="g g--round"><img src="assets/img/project-2.jpg" alt="" loading="lazy" /></figure>
-        <figure class="g g--arch"><img src="assets/img/project-6.jpg" alt="" loading="lazy" /></figure>
+        <figure class="g"><img src="assets/projects/alcove/02-s.jpg" alt="" loading="lazy" width="760" height="553" /></figure>
+        <figure class="g"><img src="assets/projects/villa-tuscan/19-s.jpg" alt="" loading="lazy" width="760" height="576" style="object-position:50% 70%" /></figure>
+        <figure class="g"><img src="assets/projects/le-citadin/03-s.jpg" alt="" loading="lazy" width="760" height="543" /></figure>
+        <figure class="g"><img src="assets/projects/appartement-kadi/11-s.jpg" alt="" loading="lazy" width="760" height="566" /></figure>
+        <figure class="g"><img src="assets/projects/tsuki/03-s.jpg" alt="" loading="lazy" width="760" height="542" /></figure>
+        <figure class="g"><img src="assets/projects/spirit/24-s.jpg" alt="" loading="lazy" width="760" height="500" /></figure>
+        <figure class="g"><img src="assets/projects/villa-azurea/02-s.jpg" alt="" loading="lazy" width="760" height="557" /></figure>
+        <figure class="g"><img src="assets/projects/meravella/01-s.jpg" alt="" loading="lazy" width="760" height="508" /></figure>
+        <figure class="g"><img src="assets/projects/el-beldi/01-s.jpg" alt="" loading="lazy" width="760" height="412" /></figure>
+        <figure class="g"><img src="assets/projects/yara-prod/12-s.jpg" alt="" loading="lazy" width="760" height="330" /></figure>
       </div>
     </section>
 
     <!-- ============ ABOUT ============ -->
     <section class="about container" id="about">
-      <span class="chip chip--center" data-reveal>Who we are</span>
-      <p class="about__statement" data-scrub>
-        We are a bureau of architects and interior designers turning spaces into works of art. From the first sketch to the final detail, we deliver lasting results tailored to your life, your land and your light.
-      </p>
+      <span class="chip chip--center" data-reveal data-i18n="ab.chip">Qui sommes-nous</span>
+      <p class="about__statement" data-scrub data-i18n="ab.statement">Nous sommes un cabinet d’architectes et de designers d’intérieur qui transforme les espaces en lieux de vie. De la première esquisse au dernier détail, nous livrons des réalisations durables, pensées pour votre quotidien, votre terrain et votre lumière.</p>
 
       <div class="stats">
-        <div class="stat" data-reveal><strong data-count="10" data-suffix="+">0</strong><span>Years of experience</span></div>
-        <div class="stat" data-reveal style="--d:.1s"><strong data-count="15" data-suffix="+">0</strong><span>Wilayas reached</span></div>
-        <div class="stat" data-reveal style="--d:.2s"><strong data-count="120" data-suffix="+">0</strong><span>Completed projects</span></div>
-        <div class="stat" data-reveal style="--d:.3s"><strong data-count="98" data-suffix="%">0</strong><span>Client satisfaction</span></div>
+        <div class="stat" data-reveal><strong data-count="10" data-suffix="+">10+</strong><span data-i18n="st.years">Ans d’expérience</span></div>
+        <div class="stat" data-reveal style="--d:.1s"><strong data-count="15" data-suffix="+">15+</strong><span data-i18n="st.wilayas">Wilayas</span></div>
+        <div class="stat" data-reveal style="--d:.2s"><strong data-count="120" data-suffix="+">120+</strong><span data-i18n="st.projects">Projets réalisés</span></div>
       </div>
 
       <div class="about__cards">
         <article class="card card--text" data-reveal>
-          <p class="card__big">We design with intention — creating spaces that reflect your identity, not passing trends.</p>
+          <p class="card__big" data-i18n="ab.card">Nous concevons avec intention&nbsp;: des espaces qui reflètent votre identité, pas les tendances du moment.</p>
           <div class="card__foot">
-            <img src="assets/img/mark.png" alt="" class="card__mark" />
-            <a href="#services" class="link-arrow">Our approach <span>→</span></a>
+            <img src="assets/img/mark.png" alt="" class="card__mark" width="600" height="354" />
+            <a href="#process" class="link-arrow"><span data-i18n="ab.approach">Notre approche</span> <svg class="ico"><use href="#i-arrow"/></svg></a>
           </div>
         </article>
-        <figure class="card card--img" data-reveal style="--d:.12s">
-          <img src="assets/img/project-5.jpg" alt="Lounge with fireplace and gallery shelving" loading="lazy" data-parallax="0.06" />
-          <figcaption><span class="dot"></span> Living room · Algiers</figcaption>
+        <figure class="card card--img frame" data-reveal style="--d:.12s">
+          <img src="assets/projects/ame-d-alger/05.jpg" alt="Séjour de l’appartement L’Âme d’Alger" data-i18n-alt="ab.alt" loading="lazy" width="1600" height="1120" data-parallax="0.06" />
+          <figcaption class="cap cap--in"><i class="dot"></i> <span data-i18n="ab.cap">L’Âme d’Alger · Telemly</span></figcaption>
         </figure>
+      </div>
+
+      <!-- Space reserved for the full "À propos" content the studio will send (texts + visuals). -->
+      <div class="story">
+        <article class="story__item" data-reveal>
+          <span class="story__n">01</span>
+          <h3 data-i18n="sto.1">Le parcours de Riad Seddik</h3>
+          <p class="soon" data-i18n="sto.soon">Contenu à venir</p>
+        </article>
+        <article class="story__item" data-reveal style="--d:.1s">
+          <span class="story__n">02</span>
+          <h3 data-i18n="sto.2">L’histoire du cabinet</h3>
+          <p class="soon" data-i18n="sto.soon">Contenu à venir</p>
+        </article>
+        <article class="story__item" data-reveal style="--d:.2s">
+          <span class="story__n">03</span>
+          <h3 data-i18n="sto.3">L’équipe</h3>
+          <p class="soon" data-i18n="sto.soon">Contenu à venir</p>
+        </article>
       </div>
     </section>
 
     <!-- ============ SERVICES ============ -->
     <section class="services container" id="services">
       <header class="section-head">
-        <span class="chip chip--center" data-reveal>Our services</span>
-        <h2 class="h2" data-split>Services that <em>shape</em> spaces</h2>
-        <p class="muted" data-reveal style="--d:.2s">Building new or renovating? We craft elegant, inspiring spaces that feel uniquely yours.</p>
+        <span class="chip chip--center" data-reveal data-i18n="sv.chip">Nos services</span>
+        <h2 class="h2" data-split data-i18n="sv.h2">Trois expertises, un même <em>accompagnement</em></h2>
+        <p class="muted" data-reveal style="--d:.2s" data-i18n="sv.sub">Du dossier administratif à la remise des clés, choisissez la prestation qui correspond à votre projet.</p>
       </header>
 
-      <div class="services__grid">
-        <article class="svc" data-reveal>
-          <div class="svc__peek"><img src="assets/img/project-3.jpg" alt="" loading="lazy" /></div>
-          <div class="svc__icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></div>
-          <h3>Architectural design</h3>
-          <p>Structurally sound, visually striking buildings — villas, residences and commercial spaces that blend function with timeless architecture.</p>
-          <a href="#contact" class="btn btn--sm"><span>View in detail</span></a>
+      <div class="svcs">
+        <article class="svc" data-xp data-reveal id="service-1">
+          <div class="svc__head">
+            <span class="svc__n">01</span>
+            <h3 class="svc__t" data-i18n="s1.t">Dossiers architecturaux et administratifs</h3>
+            <div class="frame svc__img"><img src="assets/projects/yara-prod/22-s.jpg" alt="" loading="lazy" width="646" height="760" style="object-position:50% 38%" /></div>
+            <button type="button" class="btn btn--sm svc__btn" data-xp-toggle aria-expanded="false" aria-controls="svc-1"><span class="when-closed" data-i18n="sv.more">Voir le détail</span><span class="when-open" data-i18n="sv.less">Refermer</span></button>
+          </div>
+          <div class="xp" id="svc-1"><div class="xp__in"><div class="svc__body">
+            <p class="svc__desc" data-i18n="s1.d">Nous vous accompagnons dans la constitution des dossiers nécessaires à votre projet, selon sa nature et la réglementation en vigueur.</p>
+            <ul class="ticks">
+              <li data-i18n="s1.l1">Permis de construire et de démolir.</li>
+              <li data-i18n="s1.l2">Permis de lotir et dossiers de régularisation.</li>
+              <li data-i18n="s1.l3">Plans et documents graphiques réglementaires.</li>
+              <li data-i18n="s1.l4">Accompagnement dans les démarches administratives.</li>
+            </ul>
+            <div class="svc__foot">
+              <a href="#contact" class="btn btn--light" data-prestation="dossier"><span data-i18n="sv.talk">Parler de mon projet</span></a>
+              <button type="button" class="link-btn" data-xp-close data-i18n="sv.less">Refermer</button>
+            </div>
+          </div></div></div>
         </article>
-        <article class="svc" data-reveal style="--d:.1s">
-          <div class="svc__peek"><img src="assets/img/project-4.jpg" alt="" loading="lazy" /></div>
-          <div class="svc__icon"><svg viewBox="0 0 24 24"><path d="M12 3l3 3-3 3-3-3zM6 9l3 3-3 3-3-3zM18 9l3 3-3 3-3-3zM12 15l3 3-3 3-3-3z"/></svg></div>
-          <h3>Interior design</h3>
-          <p>Functional, expressive interiors — materials, lighting and bespoke joinery that bring purpose into every corner of your home.</p>
-          <a href="#contact" class="btn btn--sm"><span>View in detail</span></a>
+
+        <article class="svc" data-xp data-reveal style="--d:.08s" id="service-2">
+          <div class="svc__head">
+            <span class="svc__n">02</span>
+            <h3 class="svc__t" data-i18n="s2.t">Études architecturales et design d’intérieur</h3>
+            <div class="frame svc__img"><img src="assets/projects/villa-naas/08-s.jpg" alt="" loading="lazy" width="760" height="492" /></div>
+            <button type="button" class="btn btn--sm svc__btn" data-xp-toggle aria-expanded="false" aria-controls="svc-2"><span class="when-closed" data-i18n="sv.more">Voir le détail</span><span class="when-open" data-i18n="sv.less">Refermer</span></button>
+          </div>
+          <div class="xp" id="svc-2"><div class="xp__in"><div class="svc__body">
+            <p class="svc__desc" data-i18n="s2.d">Nous concevons les espaces à partir de vos usages, des contraintes du lieu et de l’identité que vous souhaitez lui donner.</p>
+            <ul class="ticks">
+              <li data-i18n="s2.l1">Relevé architectural et plans de l’état des lieux.</li>
+              <li data-i18n="s2.l2">Analyse des besoins et des contraintes.</li>
+              <li data-i18n="s2.l3">Concept et planches d’ambiance.</li>
+              <li data-i18n="s2.l4">Plans d’aménagement en 2D.</li>
+              <li data-i18n="s2.l5">Modélisation 3D et rendus photoréalistes.</li>
+              <li data-i18n="s2.l6">Choix des matériaux, couleurs et finitions.</li>
+              <li data-i18n="s2.l7">Plans techniques d’exécution.</li>
+            </ul>
+            <div class="svc__foot">
+              <a href="#contact" class="btn btn--light" data-prestation="etudes"><span data-i18n="sv.talk">Parler de mon projet</span></a>
+              <button type="button" class="link-btn" data-xp-close data-i18n="sv.less">Refermer</button>
+            </div>
+          </div></div></div>
         </article>
-        <article class="svc" data-reveal style="--d:.2s">
-          <div class="svc__peek"><img src="assets/img/project-1.jpg" alt="" loading="lazy" /></div>
-          <div class="svc__icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 10h8v11M11 14h10"/></svg></div>
-          <h3>Space planning</h3>
-          <p>Optimised layouts that maximise flow, natural light and the full potential of every square metre you own.</p>
-          <a href="#contact" class="btn btn--sm"><span>View in detail</span></a>
-        </article>
-        <article class="svc" data-reveal style="--d:.3s">
-          <div class="svc__peek"><img src="assets/img/project-6.jpg" alt="" loading="lazy" /></div>
-          <div class="svc__icon"><svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 012-2h12a2 2 0 012 2v16M2 21h20M14 12h.01"/></svg></div>
-          <h3>3D visualisation &amp; follow-up</h3>
-          <p>Photorealistic renders before a single wall rises, then on-site supervision so the result matches the vision.</p>
-          <a href="#contact" class="btn btn--sm"><span>View in detail</span></a>
+
+        <article class="svc" data-xp data-reveal style="--d:.16s" id="service-3">
+          <div class="svc__head">
+            <span class="svc__n">03</span>
+            <h3 class="svc__t" data-i18n="s3.t">Réalisation et accompagnement clé en main</h3>
+            <div class="frame svc__img"><img src="assets/projects/escale-d-alger/04-s.jpg" alt="" loading="lazy" width="760" height="456" /></div>
+            <button type="button" class="btn btn--sm svc__btn" data-xp-toggle aria-expanded="false" aria-controls="svc-3"><span class="when-closed" data-i18n="sv.more">Voir le détail</span><span class="when-open" data-i18n="sv.less">Refermer</span></button>
+          </div>
+          <div class="xp" id="svc-3"><div class="xp__in"><div class="svc__body">
+            <p class="svc__desc" data-i18n="s3.d">Notre équipe pilote le chantier jusqu’à la remise des clés. Vous suivez son avancement et intervenez pour les choix qui nécessitent votre accord.</p>
+            <ul class="ticks">
+              <li data-i18n="s3.l1">Étude budgétaire et devis détaillé.</li>
+              <li data-i18n="s3.l2">Planning et coordination des corps de métier.</li>
+              <li data-i18n="s3.l3">Construction, rénovation et aménagement.</li>
+              <li data-i18n="s3.l4">Fournisseurs, achats et commandes.</li>
+              <li data-i18n="s3.l5">Mobilier sur mesure, ameublement et décoration.</li>
+              <li data-i18n="s3.l6">Suivi et contrôle de la qualité des travaux.</li>
+              <li data-i18n="s3.l7">Réception, levée des réserves et livraison.</li>
+            </ul>
+            <aside class="note">
+              <b data-i18n="s3.nt">En complément · suivi sur devis distinct</b>
+              <p data-i18n="s3.n">Vous préférez réaliser les travaux avec vos propres intervenants&nbsp;? Nous pouvons organiser des visites de chantier pour vérifier la conformité des travaux au projet conçu par le cabinet.</p>
+            </aside>
+            <div class="svc__foot">
+              <a href="#contact" class="btn btn--light" data-prestation="cle"><span data-i18n="sv.talk">Parler de mon projet</span></a>
+              <button type="button" class="link-btn" data-xp-close data-i18n="sv.less">Refermer</button>
+            </div>
+          </div></div></div>
         </article>
       </div>
     </section>
@@ -172,201 +279,296 @@
     <!-- ============ PROJECTS ============ -->
     <section class="projects container" id="projects">
       <header class="section-head">
-        <span class="chip chip--center" data-reveal>Recent work</span>
-        <h2 class="h2" data-split>A showcase of our <em>recent</em> projects</h2>
-        <p class="muted" data-reveal style="--d:.2s">From idea to execution, our work is made to elevate everyday living.</p>
+        <span class="chip chip--center" data-reveal data-i18n="pj.chip">Portfolio</span>
+        <h2 class="h2" data-split data-i18n="pj.h2">Une sélection de nos <em>projets</em></h2>
+        <p class="muted" data-reveal style="--d:.2s" data-i18n="pj.sub">À travers une sélection de nos projets, découvrez la diversité de nos univers architecturaux, notre approche et le soin apporté à chaque détail.</p>
       </header>
 
-      <div class="filters pill-group" data-pill-group data-reveal role="tablist" aria-label="Filter projects">
-        <span class="pill" aria-hidden="true"></span>
-        <button class="is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-        <button data-filter="residential" role="tab">Residential</button>
-        <button data-filter="interior" role="tab">Interior</button>
-        <button data-filter="commercial" role="tab">Commercial</button>
+      <div class="filters-wrap" data-reveal>
+        <div class="filters pill-group" data-pill-group role="tablist" aria-label="Filtrer les projets" data-i18n-aria="pj.filter">
+          <span class="pill" aria-hidden="true"></span>
+          <button type="button" class="is-active" data-filter="all" role="tab" aria-selected="true" data-i18n="f.all">Tout</button>
+          <button type="button" data-filter="res" role="tab" aria-selected="false" data-i18n="f.res">Résidentiel</button>
+          <button type="button" data-filter="resto" role="tab" aria-selected="false" data-i18n="f.resto">Restauration &amp; Hôtellerie</button>
+          <button type="button" data-filter="com" role="tab" aria-selected="false" data-i18n="f.com">Commercial</button>
+          <button type="button" data-filter="pro" role="tab" aria-selected="false" data-i18n="f.pro">Professionnel &amp; Institutionnel</button>
+          <button type="button" data-filter="sport" role="tab" aria-selected="false" data-i18n="f.sport">Sport &amp; Bien-être</button>
+        </div>
       </div>
+      <p class="filters__hint" data-filter-hint aria-live="polite"></p>
 
-      <div class="projects__list" data-view>
-        <article class="proj" data-cat="residential">
-          <div class="proj__copy">
-            <span class="proj__num">01</span>
-            <h3>Hydra Residence</h3>
-            <p>A dining and living space reimagined around a sculpted ring chandelier, deep navy upholstery and slim black wall reveals that frame the light.</p>
-            <ul class="tags"><li><svg viewBox="0 0 24 24"><path d="M12 2l8 8-8 8-8-8z"/></svg>Residential</li><li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Hydra, Algiers</li></ul>
-            <a href="#contact" class="btn btn--sm"><span>View in detail</span></a>
-          </div>
-          <div class="arch arch--proj"><img src="assets/img/project-1.jpg" alt="Hydra Residence dining room" loading="lazy" /></div>
-        </article>
-
-        <article class="proj" data-cat="interior">
-          <div class="proj__copy">
-            <span class="proj__num">02</span>
-            <h3>Slatted Lounge</h3>
-            <p>Black steel slats divide without closing: a calm reception lounge where walnut, concrete and indirect light create depth and privacy.</p>
-            <ul class="tags"><li><svg viewBox="0 0 24 24"><path d="M12 2l8 8-8 8-8-8z"/></svg>Interior</li><li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Oran</li></ul>
-            <a href="#contact" class="btn btn--sm"><span>View in detail</span></a>
-          </div>
-          <div class="arch arch--proj"><img src="assets/img/project-2.jpg" alt="Slatted lounge partition" loading="lazy" /></div>
-        </article>
-
-        <article class="proj" data-cat="residential">
-          <div class="proj__copy">
-            <span class="proj__num">03</span>
-            <h3>Open-Plan Family Home</h3>
-            <p>Kitchen, dining and living merged into one luminous volume — anthracite cabinetry, smoked glass and soft linen curtains.</p>
-            <ul class="tags"><li><svg viewBox="0 0 24 24"><path d="M12 2l8 8-8 8-8-8z"/></svg>Residential</li><li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Constantine</li></ul>
-            <a href="#contact" class="btn btn--sm"><span>View in detail</span></a>
-          </div>
-          <div class="arch arch--proj"><img src="assets/img/project-3.jpg" alt="Open-plan family home" loading="lazy" /></div>
-        </article>
-
-        <article class="proj" data-cat="interior">
-          <div class="proj__copy">
-            <span class="proj__num">04</span>
-            <h3>Green Wall Salon</h3>
-            <p>A living vertical garden set between lacquered black panels brings nature indoors, balanced with soft greys and warm bronze accents.</p>
-            <ul class="tags"><li><svg viewBox="0 0 24 24"><path d="M12 2l8 8-8 8-8-8z"/></svg>Interior</li><li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Tlemcen</li></ul>
-            <a href="#contact" class="btn btn--sm"><span>View in detail</span></a>
-          </div>
-          <div class="arch arch--proj"><img src="assets/img/project-4.jpg" alt="Salon with vertical green wall" loading="lazy" /></div>
-        </article>
-
-        <article class="proj" data-cat="commercial">
-          <div class="proj__copy">
-            <span class="proj__num">05</span>
-            <h3>Gallery Lounge</h3>
-            <p>A hospitality lounge built around a linear fire, curated display shelving and sculptural seating — designed to welcome and impress.</p>
-            <ul class="tags"><li><svg viewBox="0 0 24 24"><path d="M12 2l8 8-8 8-8-8z"/></svg>Commercial</li><li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Sétif</li></ul>
-            <a href="#contact" class="btn btn--sm"><span>View in detail</span></a>
-          </div>
-          <div class="arch arch--proj"><img src="assets/img/project-5.jpg" alt="Gallery lounge with linear fireplace" loading="lazy" /></div>
-        </article>
-
-        <article class="proj" data-cat="residential">
-          <div class="proj__copy">
-            <span class="proj__num">06</span>
-            <h3>Master Suite</h3>
-            <p>Oak slat headboard wall, backlit coffers and tactile fabrics — a bedroom designed as a quiet retreat at the end of the day.</p>
-            <ul class="tags"><li><svg viewBox="0 0 24 24"><path d="M12 2l8 8-8 8-8-8z"/></svg>Residential</li><li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Béjaïa</li></ul>
-            <a href="#contact" class="btn btn--sm"><span>View in detail</span></a>
-          </div>
-          <div class="arch arch--proj"><img src="assets/img/project-6.jpg" alt="Master bedroom suite" loading="lazy" /></div>
-        </article>
-      </div>
+      <div class="projects__list" data-view></div>
+      <div class="projects__more"><button type="button" class="btn" data-more hidden><span data-i18n="pj.more">Afficher plus de projets</span></button></div>
+      <noscript><p class="muted" style="text-align:center">Activez JavaScript pour parcourir les projets, ou contactez-nous sur WhatsApp : +213 793 05 88 34.</p></noscript>
     </section>
 
-    <!-- ============ PROCESS ============ -->
+    <!-- ============ METHOD ============ -->
     <section class="process container" id="process">
       <header class="section-head">
-        <span class="chip chip--center" data-reveal>How we work</span>
-        <h2 class="h2" data-split>From first sketch to <em>final</em> key</h2>
+        <span class="chip chip--center" data-reveal data-i18n="me.chip">Notre méthode de travail</span>
+        <h2 class="h2" data-split data-i18n="me.h2">Comment se déroule votre projet avec <em>nous</em>&nbsp;?</h2>
+        <p class="muted" data-reveal style="--d:.2s" data-i18n="me.sub">De la première prise de contact jusqu’à la livraison, notre équipe vous accompagne selon une démarche claire, progressive et personnalisée.</p>
       </header>
-      <ol class="steps">
-        <li class="step" data-reveal><span class="step__n">01</span><h4>Listen</h4><p>We visit the site, study your brief, budget and the way you live.</p></li>
-        <li class="step" data-reveal style="--d:.1s"><span class="step__n">02</span><h4>Concept</h4><p>Plans, mood boards and photorealistic 3D renders you can walk through.</p></li>
-        <li class="step" data-reveal style="--d:.2s"><span class="step__n">03</span><h4>Develop</h4><p>Technical drawings, permits, material selection and contractor briefs.</p></li>
-        <li class="step" data-reveal style="--d:.3s"><span class="step__n">04</span><h4>Deliver</h4><p>On-site follow-up until every detail matches the design — then the keys.</p></li>
-      </ol>
+
+      <div class="method" data-reveal>
+        <ol class="method__list">
+          <li class="mstep is-open" data-step="1">
+            <button type="button" class="mstep__head" aria-expanded="true" aria-controls="m-p1"><span class="mstep__n">01</span><svg class="mstep__ico"><use href="#m-1"/></svg><span class="mstep__t" data-i18n="m1.t">Prise de contact et devis d’étude</span><i class="plus"></i></button>
+            <div class="xp" id="m-p1"><div class="xp__in"><div class="mstep__body">
+              <div class="frame mstep__img"><img src="assets/img/process/step-1.jpg" alt="" loading="lazy" width="1080" height="810" /><div class="mcard"><b>01</b><i></i><p data-i18n="m1.k">Type de projet&nbsp;· Localisation&nbsp;· Superficie&nbsp;· Programme&nbsp;· Budget</p></div></div>
+              <p data-i18n="m1.a">Parlez-nous de votre projet. Où se situe-t-il&nbsp;? Quelle est sa superficie approximative&nbsp;? Précisez les espaces à prévoir, vos besoins, le budget envisagé et la prestation souhaitée.</p>
+              <p data-i18n="m1.b">Nous établissons le devis d’étude selon la nature et la superficie du projet. Nous vous précisons les modalités de paiement dès le départ et convenons avec vous d’une visite sur place.</p>
+            </div></div></div>
+          </li>
+          <li class="mstep" data-step="2">
+            <button type="button" class="mstep__head" aria-expanded="false" aria-controls="m-p2"><span class="mstep__n">02</span><svg class="mstep__ico"><use href="#m-2"/></svg><span class="mstep__t" data-i18n="m2.t">Visite, relevé et définition du programme</span><i class="plus"></i></button>
+            <div class="xp" id="m-p2"><div class="xp__in"><div class="mstep__body">
+              <div class="frame mstep__img"><img src="assets/img/process/step-2.jpg" alt="" loading="lazy" width="1080" height="810" /><div class="mcard"><b>02</b><i></i><p data-i18n="m2.k">Diagnostic de l’existant&nbsp;· Attentes&nbsp;· Inspirations&nbsp;· Relevé architectural</p></div></div>
+              <p data-i18n="m2.a">Sur place, nous précisons avec vous l’organisation souhaitée, le style, les couleurs, les matériaux et l’ambiance. Vous pouvez nous montrer des images d’inspiration pour illustrer vos idées.</p>
+              <p data-i18n="m2.b">Si vous avez des plans, nous vérifions les dimensions et les indications sur place, puis nous les corrigeons et les complétons. En l’absence de plans, nous effectuons un relevé complet des dimensions, des ouvertures, des hauteurs et des niveaux.</p>
+              <p data-i18n="m2.c">Dans les deux cas, nous dessinons un plan d’état des lieux fidèle à l’existant et préparons un rapport photographique et vidéo.</p>
+            </div></div></div>
+          </li>
+          <li class="mstep" data-step="3">
+            <button type="button" class="mstep__head" aria-expanded="false" aria-controls="m-p3"><span class="mstep__n">03</span><svg class="mstep__ico"><use href="#m-3"/></svg><span class="mstep__t" data-i18n="m3.t">Conception 2D</span><i class="plus"></i></button>
+            <div class="xp" id="m-p3"><div class="xp__in"><div class="mstep__body">
+              <div class="frame mstep__img"><img src="assets/img/process/step-3.jpg" alt="" loading="lazy" width="1080" height="810" /><div class="mcard"><b>03</b><i></i><p data-i18n="m3.k">Plan d’aménagement&nbsp;· Organisation&nbsp;· Circulation&nbsp;· Mobilier&nbsp;· Optimisation</p></div></div>
+              <p data-i18n="m3.a">À partir du plan d’état des lieux et du programme défini ensemble, nous dessinons le plan d’aménagement. Nous répartissons les activités, organisons les circulations et positionnons le mobilier en tenant compte du confort d’usage.</p>
+              <p data-i18n="m3.b">Vous pouvez ainsi vérifier les relations entre les pièces, les passages et l’espace disponible autour des meubles. Nous ajustons le plan avec vous avant de passer à la 3D.</p>
+            </div></div></div>
+          </li>
+          <li class="mstep" data-step="4">
+            <button type="button" class="mstep__head" aria-expanded="false" aria-controls="m-p4"><span class="mstep__n">04</span><svg class="mstep__ico"><use href="#m-4"/></svg><span class="mstep__t" data-i18n="m4.t">Conception 3D</span><i class="plus"></i></button>
+            <div class="xp" id="m-p4"><div class="xp__in"><div class="mstep__body">
+              <div class="frame mstep__img"><img src="assets/img/process/step-4.jpg" alt="" loading="lazy" width="1080" height="810" /><div class="mcard"><b>04</b><i></i><p data-i18n="m4.k">Volumes&nbsp;· Style&nbsp;· Matériaux&nbsp;· Couleurs&nbsp;· Mobilier&nbsp;· Éclairage</p></div></div>
+              <p data-i18n="m4.a">Une fois le plan 2D validé, nous travaillons les volumes et les proportions. Nous associons les formes, les matériaux, les couleurs, le mobilier et l’éclairage pour donner au lieu son identité architecturale.</p>
+              <p data-i18n="m4.b">Nous vous présentons la conception en trois dimensions pour recueillir vos observations. Après les ajustements convenus, votre validation nous permet de préparer les rendus photoréalistes.</p>
+            </div></div></div>
+          </li>
+          <li class="mstep" data-step="5">
+            <button type="button" class="mstep__head" aria-expanded="false" aria-controls="m-p5"><span class="mstep__n">05</span><svg class="mstep__ico"><use href="#m-5"/></svg><span class="mstep__t" data-i18n="m5.t">Rendus photoréalistes</span><i class="plus"></i></button>
+            <div class="xp" id="m-p5"><div class="xp__in"><div class="mstep__body">
+              <div class="frame mstep__img"><img src="assets/img/process/step-5.jpg" alt="" loading="lazy" width="1080" height="810" /><div class="mcard"><b>05</b><i></i><p data-i18n="m5.k">Visualisez précisément votre futur espace avant le début de sa réalisation.</p></div></div>
+              <p data-i18n="m5.a">Après validation de la conception 3D, nous réalisons les vues finales du projet. Elles vous permettent d’apprécier les volumes, les matières, la lumière et l’atmosphère du futur espace avant les travaux.</p>
+              <aside class="note">
+                <b data-i18n="m5.nt">À retenir · validation à chaque phase</b>
+                <p data-i18n="m5.n">Nous vous présentons chaque phase séparément. Nous intégrons les ajustements convenus avant votre validation et le passage à la suite, en tenant compte de votre budget, des usages et des contraintes techniques et réglementaires.</p>
+              </aside>
+            </div></div></div>
+          </li>
+          <li class="mstep" data-step="6">
+            <button type="button" class="mstep__head" aria-expanded="false" aria-controls="m-p6"><span class="mstep__n">06</span><svg class="mstep__ico"><use href="#m-6"/></svg><span class="mstep__t" data-i18n="m6.t">Dossier technique et plans d’exécution</span><i class="plus"></i></button>
+            <div class="xp" id="m-p6"><div class="xp__in"><div class="mstep__body">
+              <div class="frame mstep__img"><img src="assets/img/process/step-6.jpg" alt="" loading="lazy" width="1080" height="810" /><div class="mcard"><b>06</b><i></i><p data-i18n="m6.k">Plans techniques&nbsp;· Coupes&nbsp;· Élévations&nbsp;· Détails&nbsp;· Mobilier sur mesure</p></div></div>
+              <p data-i18n="m6.a">Une fois la conception entièrement validée, nous préparons les documents nécessaires à la réalisation de votre projet. Selon les besoins, le dossier comprend les plans techniques, les coupes, les élévations et les détails du mobilier sur mesure.</p>
+              <p data-i18n="m6.b">Ces documents précisent les dimensions, les implantations et les détails de mise en œuvre. Chaque intervenant dispose des indications nécessaires pour réaliser les travaux conformément à la conception approuvée.</p>
+            </div></div></div>
+          </li>
+          <li class="mstep" data-step="7">
+            <button type="button" class="mstep__head" aria-expanded="false" aria-controls="m-p7"><span class="mstep__n">07</span><svg class="mstep__ico"><use href="#m-7"/></svg><span class="mstep__t" data-i18n="m7.t">Devis de réalisation</span><i class="plus"></i></button>
+            <div class="xp" id="m-p7"><div class="xp__in"><div class="mstep__body">
+              <div class="frame mstep__img"><img src="assets/img/process/step-7.jpg" alt="" loading="lazy" width="1080" height="810" /><div class="mcard"><b>07</b><i></i><p data-i18n="m7.k">Distinct du devis d’étude et établi après validation complète de la conception.</p></div></div>
+              <p data-i18n="m7.a">Le devis de réalisation est distinct du devis d’étude. Nous le préparons uniquement après validation complète de la conception. Nous chiffrons les travaux à partir des plans, des rendus photoréalistes, des matériaux, du mobilier, des équipements, des finitions et des détails techniques que vous avez approuvés.</p>
+            </div></div></div>
+          </li>
+          <li class="mstep" data-step="8">
+            <button type="button" class="mstep__head" aria-expanded="false" aria-controls="m-p8"><span class="mstep__n">08</span><svg class="mstep__ico"><use href="#m-8"/></svg><span class="mstep__t" data-i18n="m8.t">Choisissez votre accompagnement</span><i class="plus"></i></button>
+            <div class="xp" id="m-p8"><div class="xp__in"><div class="mstep__body">
+              <div class="frame mstep__img"><img src="assets/img/process/step-8.jpg" alt="" loading="lazy" width="1080" height="810" /><div class="mcard"><b>08</b><i></i><p data-i18n="m8.k">Étude uniquement&nbsp;· Étude + suivi de chantier&nbsp;· Service clé en main</p></div></div>
+              <div class="plans">
+                <div class="plan"><span class="plan__k">A</span><div><b data-i18n="m8.at">Étude uniquement</b><p data-i18n="m8.a">Nous vous remettons le dossier nécessaire pour organiser et réaliser les travaux par vos propres moyens.</p></div></div>
+                <div class="plan"><span class="plan__k">B</span><div><b data-i18n="m8.bt">Étude avec suivi de chantier</b><p data-i18n="m8.b">Vous organisez et faites réaliser les travaux. Sur devis distinct, nous effectuons des visites pour vérifier leur conformité aux plans et aux rendus validés.</p></div></div>
+                <div class="plan"><span class="plan__k">C</span><div><b data-i18n="m8.ct">Service clé en main</b><p data-i18n="m8.c">De l’étude à la remise des clés, nous gérons le planning, les achats et les fournisseurs, coordonnons les corps de métier et contrôlons l’exécution. Nous vous informons de l’avancement et sollicitons votre accord sur les choix importants.</p></div></div>
+              </div>
+              <p data-i18n="m8.d">Vous pouvez poser vos questions et partager vos observations à tout moment. À la réception, nous vérifions la conformité des travaux et traitons les éventuelles réserves avant la remise des clés.</p>
+              <div class="mstep__end">
+                <p data-i18n="m8.end">Un projet en tête&nbsp;? Contactez-nous pour fixer un rendez-vous.</p>
+                <a class="btn btn--wa" data-wa="rdv" href="https://wa.me/213793058834" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg><span data-i18n="ct.rdv">Prendre rendez-vous</span></a>
+              </div>
+            </div></div></div>
+          </li>
+        </ol>
+
+        <div class="method__visual" aria-hidden="true">
+          <div class="frame method__frame">
+            <img class="is-on" src="assets/img/process/step-1.jpg" alt="" width="1080" height="810" />
+            <img src="assets/img/process/step-2.jpg" alt="" loading="lazy" width="1080" height="810" />
+            <img src="assets/img/process/step-3.jpg" alt="" loading="lazy" width="1080" height="810" />
+            <img src="assets/img/process/step-4.jpg" alt="" loading="lazy" width="1080" height="810" />
+            <img src="assets/img/process/step-5.jpg" alt="" loading="lazy" width="1080" height="810" />
+            <img src="assets/img/process/step-6.jpg" alt="" loading="lazy" width="1080" height="810" />
+            <img src="assets/img/process/step-7.jpg" alt="" loading="lazy" width="1080" height="810" />
+            <img src="assets/img/process/step-8.jpg" alt="" loading="lazy" width="1080" height="810" />
+            <div class="mcard"><b data-step-num>01</b><i></i><p data-step-kw>Type de projet&nbsp;· Localisation&nbsp;· Superficie&nbsp;· Programme&nbsp;· Budget</p></div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ============ TESTIMONIALS ============ -->
-    <!-- NOTE: placeholder testimonials — replace with real client quotes before going live. -->
-    <section class="testimonials" id="testimonials">
-      <header class="section-head container">
-        <span class="chip chip--center" data-reveal>Testimonials</span>
-        <h2 class="h2" data-split>Hear from our <em>clients</em></h2>
-        <p class="muted" data-reveal style="--d:.2s">Real feedback from people who trusted us with their spaces.</p>
+    <!-- The demo quotes were removed. Add the studio's own selection of Google reviews here
+         (text + author + source link for each), once they have chosen them. -->
+    <section class="testimonials container" id="testimonials">
+      <header class="section-head">
+        <span class="chip chip--center" data-reveal data-i18n="rv.chip">Avis clients</span>
+        <h2 class="h2" data-split data-i18n="rv.h2">Sélection de <em>témoignages</em></h2>
+        <p class="muted" data-reveal style="--d:.2s" data-i18n="rv.sub">Nos clients partagent leur expérience sur notre fiche Google Maps.</p>
       </header>
-      <div class="marquee" data-reveal>
-        <div class="marquee__track">
-          <figure class="quote"><div class="stars">★★★★★</div><blockquote>The planning and execution were flawless. Our villa finally has the flow and light we always imagined.</blockquote><figcaption><span class="avatar">KB</span><b>Karim B.</b><small>Villa · Algiers</small></figcaption></figure>
-          <figure class="quote"><div class="stars">★★★★★</div><blockquote>From the first meeting to the final delivery, everything was clear and detailed. The 3D renders matched reality.</blockquote><figcaption><span class="avatar">AM</span><b>Amina M.</b><small>Apartment · Oran</small></figcaption></figure>
-          <figure class="quote"><div class="stars">★★★★★</div><blockquote>They transformed our showroom into a space clients remember. Elegant, practical, on time.</blockquote><figcaption><span class="avatar">YS</span><b>Yacine S.</b><small>Showroom · Sétif</small></figcaption></figure>
-          <figure class="quote"><div class="stars">★★★★★</div><blockquote>Thoughtful material choices and real attention to how we live as a family. Highly recommended.</blockquote><figcaption><span class="avatar">NH</span><b>Nadia H.</b><small>Residence · Constantine</small></figcaption></figure>
-        </div>
+      <div class="reviews" data-reveal>
+        <a class="btn" href="https://maps.app.goo.gl/HD9jbYGgPEpP9gSX8" target="_blank" rel="noopener"><svg class="ico"><use href="#i-pin"/></svg><span data-i18n="rv.all">Consulter tous les avis sur Google Maps</span></a>
       </div>
     </section>
 
     <!-- ============ FAQ ============ -->
     <section class="faq container" id="faq">
       <header class="section-head">
-        <span class="chip chip--center" data-reveal>FAQs</span>
-        <h2 class="h2" data-split>Frequently asked <em>questions</em></h2>
-        <p class="muted" data-reveal style="--d:.2s">Helpful answers about our services, process and bringing your vision to life.</p>
+        <span class="chip chip--center" data-reveal data-i18n="fq.chip">FAQ</span>
+        <h2 class="h2" data-split data-i18n="fq.h2">Questions <em>fréquentes</em></h2>
       </header>
       <div class="faq__list">
-        <details class="qa" data-reveal><summary>Why work with an architect for my home?<i></i></summary><div class="qa__a"><p>An architect sees the whole picture — structure, light, regulations, budget and aesthetics. We help you avoid costly mistakes and create a cohesive home that adds lasting value to your property.</p></div></details>
-        <details class="qa" data-reveal style="--d:.05s"><summary>How long does a typical project take?<i></i></summary><div class="qa__a"><p>An interior design project usually takes 4 to 10 weeks of design work. A new villa, including permits, typically ranges from 3 to 6 months of studies before construction begins.</p></div></details>
-        <details class="qa" data-reveal style="--d:.1s"><summary>Can I be involved in the design process?<i></i></summary><div class="qa__a"><p>Absolutely. We encourage collaboration at every stage — from the initial concept to material selection and final approvals. Your preferences and goals guide every decision.</p></div></details>
-        <details class="qa" data-reveal style="--d:.15s"><summary>Do you work outside Algiers?<i></i></summary><div class="qa__a"><p>Yes. We work across Algeria and can manage projects remotely with scheduled site visits.</p></div></details>
-        <details class="qa" data-reveal style="--d:.2s"><summary>How do I start a project with your team?<i></i></summary><div class="qa__a"><p>Send us a message through the form below or call us. We'll schedule a first consultation to understand your needs and prepare a tailored proposal.</p></div></details>
-      </div>
-    </section>
-
-    <!-- ============ CTA ============ -->
-    <section class="cta container">
-      <div class="cta__frame" data-reveal="scale">
-        <img src="assets/img/project-2.jpg" alt="" data-parallax="0.12" />
-        <div class="cta__content">
-          <a href="#contact" class="chip chip--light">Get a free quote</a>
-          <h2 class="h2" data-split>Your space, <em>signed</em> S.Riad.</h2>
-        </div>
+        <details class="qa" data-reveal><summary><span data-i18n="q1">Pourquoi faire appel à un architecte pour mon habitation&nbsp;?</span><i></i></summary><div class="qa__a"><p data-i18n="a1">Un architecte considère votre projet dans son ensemble&nbsp;: structure, lumière, réglementation, budget et esthétique. Il vous aide à éviter les erreurs coûteuses et à obtenir un lieu cohérent, qui valorise durablement votre bien.</p></div></details>
+        <details class="qa" data-reveal style="--d:.05s"><summary><span data-i18n="q2">Combien de temps dure généralement un projet&nbsp;?</span><i></i></summary><div class="qa__a"><p data-i18n="a2">La durée dépend de la nature du projet, de sa superficie et de la prestation choisie. Nous vous la précisons lors de nos premiers échanges.</p></div></details>
+        <details class="qa" data-reveal style="--d:.1s"><summary><span data-i18n="q3">Puis-je participer au processus de conception&nbsp;?</span><i></i></summary><div class="qa__a"><p data-i18n="a3">Oui. Nous vous présentons chaque phase séparément et intégrons les ajustements convenus avant votre validation et le passage à la suite. Vos besoins et vos choix guident chaque décision.</p></div></details>
+        <details class="qa" data-reveal style="--d:.15s"><summary><span data-i18n="q4">Intervenez-vous en dehors d’Alger&nbsp;?</span><i></i></summary><div class="qa__a"><p data-i18n="a4">Indiquez-nous le lieu de votre projet lors de la prise de contact&nbsp;: nous vous précisons les modalités d’intervention.</p></div></details>
+        <details class="qa" data-reveal style="--d:.2s"><summary><span data-i18n="q5">Comment démarrer un projet avec votre équipe&nbsp;?</span><i></i></summary><div class="qa__a"><p data-i18n="a5">Contactez-nous par WhatsApp, par téléphone ou avec le formulaire ci-dessous pour nous présenter votre projet. Nous établissons le devis d’étude, puis nous convenons avec vous d’une visite sur site.</p></div></details>
       </div>
     </section>
 
     <!-- ============ CONTACT ============ -->
     <section class="contact container" id="contact">
       <header class="section-head">
-        <span class="chip chip--center" data-reveal>Contact us</span>
-        <h2 class="h2 h2--xl" data-split>Let's bring your dream space to <em>life</em></h2>
-        <p class="muted" data-reveal style="--d:.2s">Reach out to discuss your ideas, ask a question, or request a quote.</p>
+        <span class="chip chip--center" data-reveal data-i18n="ct.chip">Contact</span>
+        <div class="contact__title">
+          <h2 class="h2 h2--xl" data-split data-i18n="ct.h2">Contactez-<em>nous</em></h2>
+          <a href="#contact" class="btn btn--sm contact__quote" data-quote data-reveal style="--d:.25s"><span data-i18n="ct.quote">Demander un devis</span></a>
+        </div>
       </header>
 
+      <div class="rdv" data-reveal>
+        <p data-i18n="ct.rdvnote">Nous vous recevons exclusivement sur rendez-vous. Pour que nous puissions consacrer le temps nécessaire à votre projet, contactez-nous avant votre visite afin de convenir d’un créneau.</p>
+        <a class="btn btn--wa" data-wa="rdv" href="https://wa.me/213793058834" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg><span data-i18n="ct.rdv">Prendre rendez-vous</span></a>
+      </div>
+
       <form class="form" data-reveal novalidate>
-        <label><span>Full name</span><input name="name" type="text" placeholder="Your name" required /></label>
-        <label><span>Email address</span><input name="email" type="email" placeholder="you@email.com" required /></label>
-        <label><span>Phone number</span><input name="phone" type="tel" placeholder="+213 …" /></label>
-        <label><span>Service type</span>
-          <select name="service">
-            <option>Architectural design</option>
-            <option>Interior design</option>
-            <option>Space planning</option>
-            <option>3D visualisation</option>
-          </select>
-        </label>
-        <label class="full"><span>Message</span><textarea name="message" rows="4" placeholder="Tell us about your project…"></textarea></label>
-        <button class="btn btn--light full" type="submit"><span>Send message</span></button>
-        <p class="form__ok" role="status" hidden>Thank you — we'll get back to you shortly.</p>
+        <label><span><span data-i18n="fm.name">Nom et prénom</span> <b class="req" aria-hidden="true">*</b></span><input name="name" type="text" autocomplete="name" required aria-required="true" /></label>
+        <label><span><span data-i18n="fm.phone">Numéro de téléphone</span> <b class="req" aria-hidden="true">*</b></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="07 …" required aria-required="true" /></label>
+        <label class="full"><span><span data-i18n="fm.email">E-mail</span> <small data-i18n="fm.opt">(facultatif)</small></span><input name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" /></label>
+        <label class="check full"><input type="checkbox" name="quote" /><span data-i18n="fm.quote">Je souhaite obtenir un devis pour mon projet.</span></label>
+
+        <div class="more full" data-xp>
+          <button type="button" class="more__toggle" data-xp-toggle aria-expanded="false" aria-controls="more"><span><span data-i18n="fm.more">Préciser mon projet</span> <small data-i18n="fm.opt">(facultatif)</small></span><i class="plus"></i></button>
+          <div class="xp" id="more"><div class="xp__in"><div class="more__grid">
+            <label><span data-i18n="fm.type">Type de projet</span>
+              <select name="type">
+                <option value="" data-i18n="fm.choose">Choisir…</option>
+                <option value="apt" data-i18n="pt.apt">Appartement</option>
+                <option value="villa" data-i18n="pt.villa">Villa</option>
+                <option value="resto" data-i18n="pt.resto">Restaurant / café / pâtisserie</option>
+                <option value="hotel" data-i18n="pt.hotel">Hôtel</option>
+                <option value="shop" data-i18n="pt.shop">Boutique ou local commercial</option>
+                <option value="office" data-i18n="pt.office">Bureau</option>
+                <option value="sport" data-i18n="pt.sport">Sport et bien-être</option>
+                <option value="other" data-i18n="pt.other">Autre</option>
+              </select>
+            </label>
+            <label><span data-i18n="fm.prest">Prestation</span>
+              <select name="prestation">
+                <option value="" data-i18n="fm.choose">Choisir…</option>
+                <option value="dossier" data-i18n="pr.dossier">Dossier architectural</option>
+                <option value="etudes" data-i18n="pr.etudes">Études</option>
+                <option value="cle" data-i18n="pr.cle">Réalisation clé en main</option>
+                <option value="both" data-i18n="pr.both">Études et réalisation</option>
+                <option value="suivi" data-i18n="pr.suivi">Suivi de chantier</option>
+                <option value="tbd" data-i18n="pr.tbd">À définir ensemble</option>
+              </select>
+            </label>
+            <div class="field">
+              <label><span data-i18n="fm.area">Surface approximative (m²)</span><input name="area" type="text" inputmode="decimal" dir="ltr" /></label>
+              <label class="check"><input type="checkbox" name="area_unknown" /><span data-i18n="fm.areaun">Je ne connais pas la surface</span></label>
+            </div>
+            <div class="field">
+              <label><span data-i18n="fm.place">Lieu</span><input name="place" type="text" /></label>
+              <label class="check"><input type="checkbox" name="place_unknown" /><span data-i18n="fm.placeun">Lieu à définir</span></label>
+            </div>
+            <label class="full"><span data-i18n="fm.msg">Message</span><textarea name="message" rows="4"></textarea></label>
+          </div></div></div>
+        </div>
+
+        <p class="form__err full" role="alert" hidden></p>
+        <button class="btn btn--wa full" type="submit"><svg class="ico"><use href="#i-wa"/></svg><span data-i18n="fm.wa">Continuer sur WhatsApp</span></button>
+        <button class="btn full" type="button" data-send="mail"><svg class="ico"><use href="#i-mail"/></svg><span data-i18n="fm.mail">Envoyer par e-mail</span></button>
+        <p class="form__hint full" data-i18n="fm.hint">Votre message s’ouvre dans WhatsApp ou dans votre messagerie&nbsp;: vous pouvez le relire avant de l’envoyer.</p>
       </form>
 
-      <!-- NOTE: replace with real contact details -->
       <div class="info">
-        <a class="info__card" href="mailto:contact@sriad-architect.dz" data-reveal><span class="info__icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><small>Email us at</small><b>contact@sriad-architect.dz</b></a>
-        <a class="info__card" href="tel:+213000000000" data-reveal style="--d:.1s"><span class="info__icon"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg></span><small>Give us a call</small><b>+213 (0) 00 00 00 00</b></a>
-        <div class="info__card info__card--wide" data-reveal style="--d:.2s"><span class="info__icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><small>Visit our office</small><b>Algiers, Algeria</b></div>
+        <a class="info__card" href="https://wa.me/213793058834" target="_blank" rel="noopener" data-reveal><span class="info__icon"><svg><use href="#i-wa"/></svg></span><small>WhatsApp</small><b dir="ltr">+213 793 05 88 34</b></a>
+        <a class="info__card" href="tel:+213793058834" data-reveal style="--d:.08s"><span class="info__icon"><svg><use href="#i-phone"/></svg></span><small data-i18n="in.phone">Téléphone</small><b dir="ltr">07 93 05 88 34</b></a>
+        <a class="info__card" href="mailto:s.riad.architect@gmail.com" data-reveal style="--d:.16s"><span class="info__icon"><svg><use href="#i-mail"/></svg></span><small data-i18n="in.mail">E-mail</small><b dir="ltr" class="brk">s.riad.architect@gmail.com</b></a>
+        <a class="info__card" href="https://maps.app.goo.gl/HD9jbYGgPEpP9gSX8" target="_blank" rel="noopener" data-reveal style="--d:.24s"><span class="info__icon"><svg><use href="#i-pin"/></svg></span><small data-i18n="in.addr">Adresse · sur rendez-vous</small><b data-i18n="addr">08 Rue Benmerabet, Kouba 16050, Alger, Algérie</b></a>
       </div>
     </section>
   </main>
 
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
-    <div class="container footer__top">
-      <div class="footer__brand">
-        <img src="assets/img/logo.png" alt="S.Riad Architect" />
-        <p>Thoughtful architecture for everyday living, crafted with comfort and style in mind.</p>
-        <a href="#contact" class="btn btn--sm"><span>Get in touch</span></a>
-      </div>
-      <div class="footer__cols">
-        <div><h5>Links</h5><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
-        <div><h5>Socials</h5><a href="#" target="_blank" rel="noopener">Instagram</a><a href="#" target="_blank" rel="noopener">Facebook</a><a href="#" target="_blank" rel="noopener">LinkedIn</a><a href="#" target="_blank" rel="noopener">Behance</a></div>
+    <div class="container footer__in">
+      <a href="#top" class="footer__logo" aria-label="S.Riad Architect"><img src="assets/img/logo.png" alt="S.Riad Architect" loading="lazy" width="1200" height="368" /></a>
+      <address class="footer__contact">
+        <a href="https://maps.app.goo.gl/HD9jbYGgPEpP9gSX8" target="_blank" rel="noopener" data-i18n="addr">08 Rue Benmerabet, Kouba 16050, Alger, Algérie</a>
+        <a href="tel:+213793058834" dir="ltr">+213 793 05 88 34 · 07 93 05 88 34</a>
+        <a href="mailto:s.riad.architect@gmail.com" dir="ltr">s.riad.architect@gmail.com</a>
+      </address>
+      <div class="social">
+        <a href="https://www.instagram.com/s.riad.architect/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+        <a href="https://www.facebook.com/sriadarchitect/" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+        <a href="https://www.linkedin.com/in/riad-seddik-746134420" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a>
+        <a href="https://wa.me/213793058834" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
       </div>
     </div>
-    <div class="container footer__bottom">
-      <span>© <span data-year></span> S.Riad Architect. All rights reserved.</span>
-      <a href="#top" class="link-arrow">Back to top <span>↑</span></a>
-    </div>
-    <div class="footer__giant" aria-hidden="true"><img src="assets/img/logo.png" alt="" /></div>
   </footer>
 
+  <!-- ============ PROJECT SHEET (filled by main.js) ============ -->
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+    <div class="sheet__bar">
+      <button type="button" class="btn btn--sm sheet__back" data-close><svg class="ico ico--back"><use href="#i-arrow"/></svg><span data-i18n="sh.back">Retour aux projets</span></button>
+      <img class="sheet__logo" src="assets/img/logo.png" alt="" width="1200" height="368" />
+    </div>
+    <div class="sheet__scroll">
+      <article class="sheet__in container">
+        <header class="sheet__head">
+          <span class="proj__num" data-f="cat"></span>
+          <h2 class="h2" id="sheet-title" data-f="name"></h2>
+          <dl class="facts">
+            <div><dt data-i18n="sh.type">Type de projet</dt><dd data-f="type"></dd></div>
+            <div><dt data-i18n="sh.place">Lieu</dt><dd data-f="place"></dd></div>
+            <div><dt data-i18n="sh.area">Surface</dt><dd><span data-f="area" dir="ltr"></span></dd></div>
+          </dl>
+        </header>
+        <div class="sheet__concept">
+          <h3 data-i18n="sh.concept">Concept</h3>
+          <p data-f="text"></p>
+        </div>
+        <div class="sheet__video" data-f="video" hidden></div>
+        <h3 class="sheet__gt"><span data-i18n="sh.gallery">Galerie de rendus</span> <small data-f="count"></small></h3>
+        <div class="shots" data-f="shots"></div>
+        <div class="sheet__foot">
+          <button type="button" class="btn" data-close><svg class="ico ico--back"><use href="#i-arrow"/></svg><span data-i18n="sh.back">Retour aux projets</span></button>
+          <a href="#contact" class="btn btn--light" data-sheet-contact><span data-i18n="sv.talk">Parler de mon projet</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galerie" hidden>
+    <div class="lb__track" dir="ltr"></div>
+    <button type="button" class="lb__btn lb__close" data-lb-close aria-label="Fermer" data-i18n-aria="lb.close"><svg class="ico"><use href="#i-close"/></svg></button>
+    <button type="button" class="lb__btn lb__prev" data-lb-prev aria-label="Précédent" data-i18n-aria="lb.prev"><svg class="ico ico--flip"><use href="#i-arrow"/></svg></button>
+    <button type="button" class="lb__btn lb__next" data-lb-next aria-label="Suivant" data-i18n-aria="lb.next"><svg class="ico"><use href="#i-arrow"/></svg></button>
+    <span class="lb__count" dir="ltr"></span>
+  </div>
+
+  <script src="js/projects.js"></script>
   <script src="main.js"></script>
 </body>
 </html>

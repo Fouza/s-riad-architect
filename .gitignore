@@ -1,3 +1,6 @@
 .DS_Store
 .claude/
 .netlify/
+# client working files, not part of the site
+docs/*.pdf
+docs/*.zip
