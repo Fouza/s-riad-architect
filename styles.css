@@ -440,7 +440,7 @@ body.is-ready .frame--hero img { transform: scale(1); }
 .brk { overflow-wrap: anywhere; }
 
 /* ---------- FOOTER ---------- */
-.footer { padding: 54px 0 46px; border-top: 1px solid var(--line); margin-top: 70px; }
+.footer { padding: 54px 0 84px; border-top: 1px solid var(--line); margin-top: 70px; }
 .footer__in { display: flex; align-items: center; justify-content: space-between; gap: 30px 40px; flex-wrap: wrap; }
 .footer__logo img { width: 230px; }
 .footer__contact { font-style: normal; display: grid; gap: 4px; font-size: 15px; color: #b9bcbd; }
@@ -493,7 +493,7 @@ body.is-ready .frame--hero img { transform: scale(1); }
 .lb__close { top: 10px; right: 12px; }
 .lb__prev { left: 12px; top: 50%; margin-top: -24px; }
 .lb__next { right: 12px; top: 50%; margin-top: -24px; }
-.lb__count { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); font-size: 13.5px; color: var(--muted); letter-spacing: .1em; }
+.lb__count { position: absolute; left: 18px; top: 24px; font-size: 13.5px; color: var(--muted); letter-spacing: .1em; }
 
 /* older browsers without aspect-ratio (iOS 14, old Android WebViews): keep the frames open */
 @supports not (aspect-ratio: 1) {
@@ -524,7 +524,6 @@ body.is-ready .frame--hero img { transform: scale(1); }
   .method__visual { display: none; }
   .mstep__img { display: block; }
   section { padding: 90px 0; }
-  .lb__prev, .lb__next { top: auto; bottom: 10px; margin: 0; }
 }
 @media (max-width: 600px) {
   body { font-size: 16px; }
@@ -539,7 +538,14 @@ body.is-ready .frame--hero img { transform: scale(1); }
   .stats { gap: 14px; }
   .stat span { font-size: 13.5px; }
   .proj, .card--text, .form { padding: 20px; }
-  .proj { border-radius: 22px; }
+  .proj { border-radius: 22px; gap: 18px; }
+  .proj .frame { aspect-ratio: 16 / 10; }
+  .proj h3 { margin: 6px 0 8px; }
+  .proj p { -webkit-line-clamp: 2; margin-bottom: 14px; }
+  .tags { margin-bottom: 18px; gap: 6px 16px; }
+  .lb__btn { width: 42px; height: 42px; }
+  .lb__prev { left: 6px; } .lb__next { right: 6px; }
+  .lb__prev, .lb__next { margin-top: -21px; }
   .svc__head { padding: 16px; gap: 12px 14px; grid-template-columns: auto minmax(0, 1fr); }
   .svc__btn { grid-column: 1 / -1; justify-self: start; }
   .svc__body { padding: 20px 16px 22px; }

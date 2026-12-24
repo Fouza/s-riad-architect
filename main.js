@@ -350,7 +350,7 @@
       projs.forEach(el => {
         el.style.top = '';
         const base = parseFloat(getComputedStyle(el).top) || 0;
-        const max = vh - el.offsetHeight - 14;
+        const max = vh - el.offsetHeight - 72;      // keeps the button clear of the bottom edge (and of a host badge there)
         if (max < base) el.style.top = Math.round(max) + 'px';
       });
     }
