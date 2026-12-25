@@ -475,7 +475,8 @@
         const name = tr(cur.name);
         lbTrack.innerHTML = order(cur).map((n, k) => {
           const [w, h] = cur.dims[n - 1];
-          return `<div class="lb__slide"><img src="${src(cur, n)}" width="${w}" height="${h}" alt="${esc(t('js.alt', { name, i: k + 1 }))}" loading="lazy" decoding="async" /></div>`;
+          // the small version (usually already in cache) shows at once at the final size; the sharp one replaces it when it arrives
+          return `<div class="lb__slide"><img src="${src(cur, n, true)}" data-full="${src(cur, n)}" width="${w}" height="${h}" style="--w:${w}px;--r:${(w / h).toFixed(4)}" alt="${esc(t('js.alt', { name, i: k + 1 }))}" loading="lazy" decoding="async" /></div>`;
         }).join('');
       }
       const wasHidden = lb.hidden;
@@ -485,7 +486,20 @@
     }
     function hideLb() { if (!lb.hidden) { lb.hidden = true; } }
     const lbIndex = () => Math.round(lbTrack.scrollLeft / Math.max(1, lbTrack.clientWidth));
-    const lbUpdate = () => { if (lbProj) lbCount.textContent = `${lbIndex() + 1} / ${lbProj.dims.length}`; };
+    const lbSharpen = i => {
+      const img = lbTrack.children[i] && lbTrack.children[i].firstElementChild;
+      if (!img || !img.dataset.full) return;
+      const full = new Image(), url = img.dataset.full;
+      delete img.dataset.full;
+      full.onload = () => { img.src = url; };
+      full.src = url;
+    };
+    const lbUpdate = () => {
+      if (!lbProj) return;
+      const i = lbIndex();
+      lbCount.textContent = `${i + 1} / ${lbProj.dims.length}`;
+      lbSharpen(i); lbSharpen(i + 1); lbSharpen(i - 1);
+    };
     const lbGo = d => {
       const x = clamp(lbIndex() + d, 0, lbProj.dims.length - 1) * lbTrack.clientWidth;
       try { lbTrack.scrollTo({ left: x, behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { lbTrack.scrollLeft = x; }
