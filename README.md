@@ -9,12 +9,12 @@
 
 A modern, motion-rich website for an architecture & interior design studio based in Algiers, in French, English and Arabic.
 
-**[Live site →](https://s-riad-architect.netlify.app)**
+**[Live site →](https://fouza.github.io/s-riad-architect/)**
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/Vanilla_JS-F7DF1E?logo=javascript&logoColor=black)
-![Netlify](https://img.shields.io/badge/Deployed_on-Netlify-00C7B7?logo=netlify&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/Deployed_on-GitHub_Pages-222?logo=githubpages&logoColor=white)
 ![No dependencies](https://img.shields.io/badge/dependencies-0-success)
 
 </div>
@@ -51,7 +51,7 @@ A one-page site for an architecture and interior design studio in Algiers, built
 - **Smooth on phones and in-app browsers.** On touch devices nothing is moved by JavaScript on scroll: parallax and card stacking run as scroll-driven CSS animations on the compositor, which removed a visible shake in the Messenger and Samsung browsers.
 - **Tested across engines.** A Playwright script drives Chromium, WebKit and Firefox at eleven phone, tablet and desktop sizes in all three languages. It checks for horizontal overflow at every scroll position, exercises the filters, project pages, lightbox, accordions and Back button, and verifies the generated WhatsApp and e-mail messages.
 - **Accessibility.** Semantic HTML, ARIA states on tabs and accordions, focus trapping in dialogs, keyboard access everywhere, and full `prefers-reduced-motion` support.
-- **Deployment.** Netlify with security headers and asset caching configured in `netlify.toml`.
+- **Deployment.** GitHub Pages, straight from the `main` branch with no build step.
 
 ## Screenshots
 
@@ -72,7 +72,6 @@ A one-page site for an architecture and interior design studio in Algiers, built
 ├── main.js           # Languages, slide-pill engine, projects, forms, scroll loop
 ├── js/projects.js    # Project data in three languages
 ├── lang/             # English and Arabic dictionaries
-├── netlify.toml      # Deploy config and headers
 ├── assets/           # Fonts, logo, project renders, step illustrations
 └── docs/             # README screenshots
 ```
