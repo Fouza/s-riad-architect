@@ -1,14 +1,11 @@
+# The site is hosted on GitHub Pages (https://fouza.github.io/s-riad-architect/).
+# The old Netlify address only forwards visitors there.
+# Deploy with:  netlify deploy --prod --dir netlify   (never the project root)
 [build]
-  publish = "."
+  publish = "netlify"
 
-[[headers]]
-  for = "/assets/*"
-  [headers.values]
-    Cache-Control = "public, max-age=604800"
-
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Frame-Options = "SAMEORIGIN"
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"
+[[redirects]]
+  from = "/*"
+  to = "https://fouza.github.io/s-riad-architect/:splat"
+  status = 302
+  force = true
